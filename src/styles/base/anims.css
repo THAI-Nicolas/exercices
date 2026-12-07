@@ -19,3 +19,36 @@
   --power-4-ease-in-out: cubic-bezier(0.86, 0, 0.07, 1);
   --slow-ease-out: cubic-bezier(0.04, 1.15, 0.4, 0.99);
 }
+
+/* Animation du soulignement */
+.en-savoir-plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right; /* en sortie, la ligne se retire vers la droite */
+  transition: transform 0.4s var(--power-3-ease-out);
+  pointer-events: none;
+}
+
+.en-savoir-plus:hover::after,
+.en-savoir-plus:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left; /* en entrée, la ligne se dessine depuis la gauche */
+}
+
+/* Animation de la flèche */
+
+.en-savoir-plus .arrow {
+  transform: translateX(-50%);
+  transition: transform 0.4s var(--power-3-ease-out);
+}
+
+.en-savoir-plus:hover .arrow,
+.en-savoir-plus:focus-visible .arrow {
+  transform: translateX(0);
+}
